@@ -1,0 +1,71 @@
+# -----------------------------------------------
+# Nombre del estudiante: Victor Manuel Pacheco Torres
+# Grupo: 213022_331
+# Programa: Ingeniería de Sistemas
+# Código Fuente: autoría propia
+# -----------------------------------------------
+# Problema 5: Control de horas trabajadas por equipo
+# Fase 5 - Evaluación Final POA
+# Fundamentos de Programación - Código: 213022
+# -----------------------------------------------
+
+# Matriz: [Nombre del Recurso, Lunes, Martes, Miércoles, Jueves, Viernes]
+equipo = [
+    ["Ana García",    8,  9,  8,  7,  9],
+    ["Luis Martínez", 10, 10, 9,  8,  10],
+    ["Marta López",   7,  8,  7,  8,  7],
+    ["Carlos Ruiz",   9,  8,  10, 9,  8]
+]
+
+UMBRAL_HORAS = 40
+
+
+def calcular_jornada(horas_semana):
+    """
+    Calcula el total de horas semanales de un recurso y clasifica su jornada.
+
+    Args:
+        horas_semana (list): Lista con las horas trabajadas de lunes a viernes.
+
+    Returns:
+        tuple: (total_horas, clasificacion)
+            - total_horas (int): Suma total de horas trabajadas en la semana.
+            - clasificacion (str): 'Sobretiempo' si supera el umbral, 'Horario Estándar' si no.
+    """
+    total_horas = sum(horas_semana)
+
+    if total_horas > UMBRAL_HORAS:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario Estándar"
+
+    return total_horas, clasificacion
+
+
+def generar_informe(matriz_equipo):
+    """
+    Genera un informe de horas trabajadas para cada recurso del equipo.
+
+    Args:
+        matriz_equipo (list): Matriz con nombre del recurso y horas por día.
+    """
+    print("=" * 55)
+    print("      INFORME DE HORAS TRABAJADAS - SEMANA")
+    print("=" * 55)
+    print(f"{'Recurso':<20} {'Total Horas':>12} {'Clasificación':>20}")
+    print("-" * 55)
+
+    for recurso in matriz_equipo:
+        nombre = recurso[0]
+        horas_dias = recurso[1:]  # Horas de lunes a viernes
+
+        total, clasificacion = calcular_jornada(horas_dias)
+
+        print(f"{nombre:<20} {total:>12} {clasificacion:>20}")
+
+    print("=" * 55)
+
+
+# Punto de entrada del programa
+if __name__ == "__main__":
+    generar_informe(equipo)
